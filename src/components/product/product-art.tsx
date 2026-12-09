@@ -1,0 +1,2 @@
+import { cn } from "@/lib/utils"; import { Product } from "@/lib/catalog";
+export function ProductArt({product,className}:{product:Pick<Product,"tone"|"category"|"name">;className?:string}){return <div className={cn(`product-object tone-${product.tone} flex items-end justify-center rounded-2xl bg-gradient-to-b from-white to-[#ececf0]`,className)}><span className="relative z-10 mb-5 text-center text-xs font-medium text-[#6e6e73]">{product.category === "Phụ kiện" ? "Designed for your desk" : "Apple silicon"}</span></div>}
