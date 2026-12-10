@@ -1,5 +1,4 @@
 import type { PostHog } from "posthog-js";
-
 /**
  * Single PostHog instance for the whole site.
  * Initialised once, on page load, by <AnalyticsProvider/> (see components/analytics/analytics-provider.tsx),
