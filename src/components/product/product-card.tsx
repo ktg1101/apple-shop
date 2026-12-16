@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/components/cart/cart-provider";
 import { analyticsEvent } from "@/lib/analytics";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, listName, position }: { product: Product; listName?: string; position?: number }) {
   const { addItem } = useCart();
 
   const trackProductClick = () => {
@@ -19,6 +19,8 @@ export function ProductCard({ product }: { product: Product }) {
       product_category: product.category,
       product_price: product.price,
       product_slug: product.slug,
+      list_name: listName,
+      position,
     });
   };
 
@@ -27,6 +29,7 @@ export function ProductCard({ product }: { product: Product }) {
       <Link
         href={`/products/${product.slug}`}
         onClick={trackProductClick}
+        data-attr={`product-card-${product.id}`}
       >
         <ProductArt
           product={product}
@@ -63,6 +66,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <Button
           onClick={() => addItem(product)}
+          data-attr="add-to-cart"
           variant="secondary"
           size="sm"
           className="mt-4"
