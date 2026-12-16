@@ -48,6 +48,10 @@ function PageTracker() {
     analyticsEvent("$pageview", { $current_url: window.location.href });
 
     const onClick = (e: MouseEvent) => {
+      // Named events for elements marked with data-attr (not capped, they are rare and meaningful).
+      const named = (e.target as HTMLElement | null)?.closest?.("[data-attr]")?.getAttribute("data-attr");
+      if (named === "consult-cta") analyticsEvent("consult_cta_clicked", { page_path: window.location.pathname });
+      else if (named === "cart-open") analyticsEvent("cart_opened", { page_path: window.location.pathname });
       if (clicks >= MAX_CLICKS_PER_PAGE) return;
       clicks++;
       const t = e.target as HTMLElement | null;
